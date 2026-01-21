@@ -1,0 +1,3080 @@
+Eksport struktury katalog�w i plik�w
+Wygenerowano: 01/15/2026 14:35:23
+
+
+SCIEZKA: A1\_3\IntDynArray.java
+----------------------------------
+package org.burbelo2.A1._3;
+
+// Implementacja tablicy dynamicznej liczb calkowitych
+
+public class IntDynArray {
+    static private int[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public IntDynArray(int maxSize) { // Konstruktor
+        table = new int[maxSize]; // Tworzymy tablice
+        nElems = 0;             // Na razie brak elementow w tablicy
+    }
+
+    //Add z relokacja
+    public void add(int value) {     // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {
+            int[] locTable = new int[table.length * 2];
+            for (int i = 0; i < table.length; i++)
+                locTable[i] = table[i];
+            // LUB: System.arraycopy(table, 0, locTable, 0, table.length);
+            table = locTable;
+        }
+
+        table[nElems] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public int get(int index) {// Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() { // Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {   // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0)
+            return false;
+        for (int j = index; j < nElems - 1; j++) {  // Przesuwamy pozostale elementy w lewo
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(int searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++) {
+            if (table[j] == searchElem) return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++) {
+            System.out.print(get(i) + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 2;
+
+        IntDynArray array = new IntDynArray(maxSize);    // tworzymy tablicŕ
+
+        array.add(11);
+        array.add(33);
+        array.add(22);
+        array.add(44);
+
+        array.print();
+
+        array.remove(1); // Usuwamy 2 elementy
+        array.print();
+        array.remove(1);
+        array.print();
+
+        array.add(55);
+        array.add(66);
+
+        array.print();
+
+        int elemIndex = array.find(55);
+        System.out.println(elemIndex);
+
+    }
+}
+
+
+
+SCIEZKA: A1\_4\DynArray.java
+-------------------------------
+package org.burbelo2.A1._4;
+
+// Implementacja tablicy dynamicznej obiektow typu Object
+
+public class DynArray {
+    private Object[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public DynArray(int maxSize) { // Konstruktor
+        table = new Object[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(Object value) {    // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {
+            Object[] locTable = new Object[table.length * 2];
+            for (int i = 0; i < table.length; i++) locTable[i] = table[i];
+            // LUB: System.arraycopy(table, 0, locTable, 0, table.length);
+            table = locTable;
+        }
+
+        table[nElems] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public Object get(int index) {// Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() {// Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {    // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0)
+            return false;
+        for (int j = index; j < nElems - 1; j++) {    // Przesuwamy pozostale elementy w lewo
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(Object searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++) {
+            if (table[j].equals(searchElem)) return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i).toString() + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 5;
+        DynArray array = new DynArray(maxSize);
+
+        array.add("Ala");
+        array.add("Ola");
+        array.add("Tola");
+        array.print();
+        array.remove(1);
+        array.print();
+        array.add("Lolek");
+        array.print();
+        array.add(123);
+        array.print();
+        array.add(123.123);
+        array.print();
+        array.add(true);
+        array.print();
+        array.add('s');
+        array.print();
+    }
+}
+
+
+
+SCIEZKA: A1\_4\DynArrayDouble.java
+-------------------------------------
+package org.burbelo2.A1._4;
+
+// Implementacja tablicy dynamicznej obiektow typu Double
+
+public class DynArrayDouble {
+    private Double[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public DynArrayDouble(int maxSize) {  // Konstruktor
+        table = new Double[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(Double value) {     // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {
+            Double[] locTable = new Double[table.length * 2];
+            for (int i = 0; i < table.length; i++) locTable[i] = table[i];
+            // LUB: System.arraycopy(table, 0, locTable, 0, table.length);
+            table = locTable;
+        }
+
+        table[nElems] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public Double get(int index) {// Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() {// Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) { // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0)
+            return false;
+        for (int j = index; j < nElems - 1; j++) { // Przesuwamy pozostale elementy w lewo
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(Double searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++) {
+            if (table[j].doubleValue() == searchElem.doubleValue()) // porownujemy wartosci
+                return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i).toString() + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 5;
+        DynArrayDouble array = new DynArrayDouble(maxSize);
+
+        array.add(Double.valueOf(123));
+        array.add(Double.valueOf(234.432));
+        array.add(Double.valueOf(345));
+        array.print();
+        array.remove(1);
+        array.print();
+        array.add(Double.valueOf(555.55));
+        array.print();
+        array.add(Double.valueOf(444.444));
+        array.print();
+        System.out.println(array.find(Double.valueOf(555.55)));
+    }
+}
+
+
+
+SCIEZKA: A1\_5\DynArrayStudent.java
+--------------------------------------
+package org.burbelo2.A1._5;
+
+// Implementacja tablicy dynamicznej zlozonych obiektow (studentow) zdefiniowanych przez uzytkownika
+
+public class DynArrayStudent {
+    private Student[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public DynArrayStudent(int maxSize) { // Konstruktor
+        table = new Student[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(Student value) {    // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {
+            Student[] locTable = new Student[table.length * 2];
+            for (int i = 0; i < table.length; i++) locTable[i] = table[i];
+            table = locTable;
+        }
+
+        table[nElems] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public Student get(int index) { // Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() {// Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {  // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0)
+            return false;
+        for (int j = index; j < nElems - 1; j++)    // Przesuwamy pozostale elementy w lewo
+        {
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(Student searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++) {
+            if (table[j].equals(searchElem)) return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public int find2(Student searchElem) {// Szukanie okreslonego elementu (porownywanie wartosci pol)
+        for (int j = 0; j < nElems; j++) {
+            if (table[j].getImie().equals(searchElem.getImie())
+                    && table[j].getNazwisko().equals(searchElem.getNazwisko())
+                    && table[j].getAlbum() == (searchElem.getAlbum())
+            )
+                return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i).toString() + "\n");
+        System.out.println();
+    }
+
+    public void print2() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i).getImie() + " " + get(i).getNazwisko() + " " + get(i).getAlbum());
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 1;
+        DynArrayStudent array = new DynArrayStudent(maxSize);
+
+        Student s1;
+        s1 = new Student("Ola", "Nowak", 12345);
+        array.add(s1);
+
+        Student s2 = new Student("Ola2", "Nowak2", 123456);
+        array.add(s2);
+
+        Student s3 = new Student();
+        s3.setImie("Ala");
+        s3.setNazwisko("AAAA");
+        s3.setAlbum(6543);
+        array.add(s3);
+
+        array.add(new Student("Olek", "Tolek", 6789754));
+
+        array.print();
+
+
+        System.out.println(array.find(s3));
+        System.out.println(array.find(s2));
+        System.out.println(array.find(new Student("Ola2", "Nowak2", 123456)));
+        Student s5 = s2;
+        System.out.println(array.find(s5));
+
+        System.out.println("------------- FIND 2 -------------------");
+        System.out.println(array.find2(s3));
+        System.out.println(array.find2(s2));
+        System.out.println(array.find2(new Student("Ola2", "Nowak2", 123456)));
+        Student s6 = s2;
+        System.out.println(array.find2(s6));
+
+
+    }
+}
+
+
+class Student {
+    private String imie, nazwisko;
+    private int album;
+
+    public Student() {
+        imie = "";
+        nazwisko = "";
+        album = 0;
+    }
+
+    public Student(String imie, String nazwisko, int album) {
+        this.imie = imie;
+        this.nazwisko = nazwisko;
+        this.album = album;
+    }
+
+    public String getImie() {
+        return imie;
+    }
+
+    public void setImie(String imie) {
+        this.imie = imie;
+    }
+
+    public String getNazwisko() {
+        return nazwisko;
+    }
+
+    public void setNazwisko(String nazwisko) {
+        this.nazwisko = nazwisko;
+    }
+
+    public int getAlbum() {
+        return album;
+    }
+
+    public void setAlbum(int album) {
+        this.album = album;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" + "imie=" + imie + ", nazwisko=" + nazwisko + ", album=" + album + '}';
+    }
+}
+
+
+
+
+SCIEZKA: A2\_3\IntDynArray.java
+----------------------------------
+package org.burbelo2.A2._3;
+
+//Implementacja uporzadkowanej tablicy dynamicznej liczb calkowitych
+
+
+public class OrdIntDynArray {
+    private int[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public OrdIntDynArray(int maxSize) { // Konstruktor
+        table = new int[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(int value) {     // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {//Potrzeba relokacji
+            int[] locTable = new int[table.length * 2];
+            for (int i = 0; i < table.length; i++) locTable[i] = table[i];
+            table = locTable;
+        }
+
+        int j;
+        for (j = 0; j < nElems; j++)   // Znajdujemy miejsce dla elementu
+            if (table[j] > value) break;
+
+        for (int k = nElems; k > j; k--)    // Przesuwamy większe elementy
+            table[k] = table[k - 1];
+
+        table[j] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public int get(int index) {// Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() { // Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {  // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0) return false;
+        for (int j = index; j < nElems - 1; j++)    // Przesuwamy pozostale elementy w lewo
+        {
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(int searchElem) { // Szukanie okreslonego elementu
+        int left = 0;           // ograniczenie lewe
+        int right = nElems - 1; // ograniczenie prawe
+        int currIndex;  // aktualnie sprawdzany indeks
+
+        while (true) {
+            currIndex = (left + right) / 2;
+            if (table[currIndex] == searchElem) return currIndex; //Element znaleziony
+            else if (left > right) return -1; //Brak elementu
+            else {
+                if (table[currIndex] < searchElem) {
+                    left = currIndex + 1; // Jest w górnej połowie tablicy
+                } else {
+                    right = currIndex - 1; // Jest w dolnej połowie tablicy
+                }
+            }
+        }
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++) {
+            System.out.print(get(i) + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 2;
+
+        OrdIntDynArray array = new OrdIntDynArray(maxSize);    // tworzymy tablice
+
+        array.add(21);
+        array.add(4);
+        array.add(23);
+        array.add(14);
+
+        array.print();
+
+        int index = array.find(23);
+        System.out.println(index);
+
+    }
+}
+
+
+
+SCIEZKA: A2\_4\OrdStringDynArray.java
+----------------------------------------
+package org.burbelo2.A2._4;
+
+//Implementacja uporzadkowanej tablicy dynamicznej Stringow
+
+public class OrdStringDynArray {
+    private String[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public OrdStringDynArray(int maxSize) { // Konstruktor
+        table = new String[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(String value) {      // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {//Potrzeba relokacji
+            String[] locTable = new String[table.length * 2];
+            for (int i = 0; i < table.length; i++)
+                locTable[i] = table[i];
+            table = locTable;
+        }
+
+        int j;
+        for (j = 0; j < nElems; j++)   // Znajdujemy miejsce dla elementu
+            if (table[j].compareTo(value) > 0)
+                break;
+
+        for (int k = nElems; k > j; k--)    // Przesuwamy większe elementy
+            table[k] = table[k - 1];
+
+        table[j] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public String get(int index) {// Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() {// Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {   // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0)
+            return false;
+        for (int j = index; j < nElems - 1; j++)    // Przesuwamy pozostale elementy w lewo
+            table[j] = table[j + 1];
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(String searchElem) {// Szukanie okreslonego elementu
+        int left = 0;           // ograniczenie lewe
+        int right = nElems - 1; // ograniczenie prawe
+        int currIndex;  // aktualnie sprawdzany indeks
+
+        while (true) {
+            currIndex = (left + right) / 2;
+            if (table[currIndex].equals(searchElem))
+                return currIndex; //Element znaleziony
+            else if (left > right)
+                return -1; //Brak elementu
+            else {
+                if (table[currIndex].compareTo(searchElem) < 0)
+                    left = currIndex + 1; // Jest w górnej połowie tablicy
+                else
+                    right = currIndex - 1; // Jest w dolnej połowie tablicy
+            }
+        }
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i) + " ");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 2;
+        OrdStringDynArray array = new OrdStringDynArray(maxSize);
+        array.add("Ola");
+        array.add("Ala");
+        array.add("Tola");
+        array.print();
+        array.remove(1);
+        array.print();
+        array.add("Lolek");
+        array.print();
+
+        int elemIndex = array.find("Tola");
+        System.out.println(elemIndex);
+
+    }
+}
+
+
+
+SCIEZKA: A2\_5\OrdDynArrayPerson.java
+----------------------------------------
+package org.burbelo2.A2._5;
+
+//Implementacja uporzadkowanej tablicy dynamicznej zlozonych obiektow Person
+
+public class OrdDynArrayPerson {
+    private Person[] table;  //Referencja do tablicy
+    private int nElems;  //Aktualna liczba elementow w tablicy
+
+    public OrdDynArrayPerson(int maxSize) { // Konstruktor
+        table = new Person[maxSize]; // Tworzymy tablice
+        nElems = 0;               // Na razie brak elementow w tablicy
+    }
+
+    public void add(Person value) {    // Wstawienie elementu do tablicy
+        if (nElems >= table.length) {
+            Person[] locTable = new Person[table.length * 2];
+            for (int i = 0; i < table.length; i++)
+                locTable[i] = table[i];
+            table = locTable;
+        }
+
+        int j;
+        for (j = 0; j < nElems; j++)   // Znajdujemy miejsce dla elementu
+            if (table[j].compareTo(value) > 0)
+                break;
+
+        for (int k = nElems; k > j; k--)    // Przesuwamy większe elementy
+            table[k] = table[k - 1];
+
+        table[j] = value;        // Wstawiamy element
+        nElems++;                        // Zwiekszamy licznik elementow
+    }
+
+    public Person get(int index) { // Pozyskanie elementu o danym indeksie
+        return table[index];
+    }
+
+    public int size() {// Aktualna liczba elementow w tablicy
+        return nElems;
+    }
+
+    public boolean remove(int index) {  // Usuniecie elementu o danym indeksie
+        if (nElems == 0 || index >= nElems || index < 0) {
+            return false;
+        }
+        for (int j = index; j < nElems - 1; j++)    // Przesuwamy pozostale elementy w lewo
+        {
+            table[j] = table[j + 1];
+        }
+        nElems--;                        // Zmniejszamy licznik elementow
+        return true;
+    }
+
+    public int find(Person searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++) {
+            if (table[j].getImie().equals(searchElem.getImie())
+                    && table[j].getNazwisko().equals(searchElem.getNazwisko())
+                    && table[j].getWiek() == (searchElem.getWiek()))
+                return j; //Element znaleziono
+        }
+        return -1; // Elementu nie znaleziono
+    }
+
+    public int find2(Person searchElem) {// Szukanie okreslonego elementu
+        for (int j = 0; j < nElems; j++)
+            if (table[j].compareTo(searchElem) == 0)
+                return j; //Element znaleziono
+        return -1; // Elementu nie znaleziono
+    }
+
+    public void print() {
+        for (int i = 0; i < nElems; i++)
+            System.out.print(get(i).toString() + "\n");
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int maxSize = 3;
+        OrdDynArrayPerson array = new OrdDynArrayPerson(maxSize);
+
+        array.add(new Person("Ola", "Ząb", 58)); // 15
+        array.add(new Person("Ola", "Olczyk", 58)); // 14
+        array.add(new Person("Ala", "Olczyk", 58)); // 13
+        array.add(new Person("Ola", "Ząb", 18)); // 5
+        array.add(new Person("Ola", "Olczyk", 18)); // 4
+        array.add(new Person("Ala", "Olczyk", 18)); // 3
+        array.add(new Person("Olek", "Olczyk", 19)); // 9
+        array.add(new Person("Alex", "Olczyk", 19)); // 7
+        array.add(new Person("Igor", "Olczyk", 19)); // 8
+        array.add(new Person("Ala", "Alowska", 18)); // 2
+        array.add(new Person("Ala", "Alowiak", 18)); // 1
+        array.add(new Person("Ola", "Ząbek", 28)); // 11
+        array.add(new Person("Olek", "Olczykiewicz", 19)); // 10
+        array.add(new Person("Olek", "Alowski", 19)); // 6
+        array.add(new Person("Zygfryd", "Ząb", 32)); // 12
+        array.print();
+
+        array.remove(1);
+        array.print();
+
+        array.add(new Person("Lolek", "Las", 18));
+        Person p2 = new Person("Ala", "Alowska", 44);
+        array.add(p2);
+        Person p3 = new Person("Ala", "Alowiak", 44);
+        array.add(p3);
+        array.print();
+
+
+        int find = array.find(p2);
+        System.out.println("" + find);
+
+        int find2 = array.find(new Person("Ula", "Alowska", 44));
+        System.out.println("" + find2);
+
+        int find3 = array.find(new Person("Lolek", "Las", 18));
+        System.out.println("" + find3);
+
+
+        int findx = array.find2(p2);
+        System.out.println("" + findx);
+
+        int find2x = array.find2(new Person("Ula", "Alowska", 44));
+        System.out.println("" + find2x);
+
+        int find3x = array.find2(new Person("Lolek", "Las", 18));
+        System.out.println("" + find3x);
+
+    }
+}
+
+
+class Person implements Comparable<Person> {
+    private String imie, nazwisko;
+    private int wiek;
+
+    public Person() {
+        imie = "";
+        nazwisko = "";
+        wiek = 0;
+    }
+
+    public Person(String imie, String nazwisko, int wiek) {
+        this.imie = imie;
+        this.nazwisko = nazwisko;
+        this.wiek = wiek;
+    }
+
+    @Override
+    public String toString() {
+        return "Person{" + "imie=" + imie + ", nazwisko=" + nazwisko + ", wiek=" + wiek + '}';
+    }
+
+    public String getImie() {
+        return imie;
+    }
+
+    public String getNazwisko() {
+        return nazwisko;
+    }
+
+    public int getWiek() {
+        return wiek;
+    }
+
+    public void setImie(String imie) {
+        this.imie = imie;
+    }
+
+    public void setNazwisko(String nazwisko) {
+        this.nazwisko = nazwisko;
+    }
+
+    public void setWiek(int wiek) {
+        this.wiek = wiek;
+    }
+
+    @Override
+    public int compareTo(Person p) {
+        // kolejnosc kryteriow: 
+        // wiek (od najmlodszej osoby)
+        // nazwisko (alfabetycznie od A do Z)
+        // imie (alfabetycznie od A do Z)
+
+        //osoba.compareTo(osoba2)
+
+        if (this.getWiek() < p.getWiek())
+            return -1;
+        if (this.getWiek() > p.getWiek())
+            return 1;
+        if (this.getWiek() == p.getWiek() && this.getNazwisko().compareTo(p.getNazwisko()) != 0) // ten sam wiek, rozne nazwiska
+            return this.getNazwisko().compareTo(p.getNazwisko());
+        if (this.getWiek() == p.getWiek() && this.getNazwisko().compareTo(p.getNazwisko()) == 0) // ten sam wiek, takie same nazwiska
+            return this.getImie().compareTo(p.getImie());
+        return 0;
+    }
+}
+
+
+
+SCIEZKA: A3\dwukierunkowa_5\DListElem.java
+---------------------------------------------
+package org.burbelo2.A3.dwukierunkowa_5;
+
+public class DListElem {
+    public int iData;              // Dana w elemencie listy (liczba calkowita)
+    public DListElem next;          // Referencja do następnego elementu listy
+    public DListElem previous;
+
+    /// Referencja do poprzedniego elementu listy
+
+    public DListElem(int iData) {// konstruktor
+        this.iData = iData;   // Inicjalizacja danych
+        next = null;
+        previous = null;
+    }
+
+    public String toString() {
+        return Integer.toString(iData);
+    }
+}
+
+
+
+SCIEZKA: A3\dwukierunkowa_5\DoublyLinkedList.java
+----------------------------------------------------
+package org.burbelo2.A3.dwukierunkowa_5;
+
+// lista powiazana dwukierunkowa
+public class DoublyLinkedList {
+    private DListElem first;  // Referencja do pierwszego elementu listy
+    private DListElem last;   // Referencja do ostatniego elementu listy
+
+    public DoublyLinkedList() { // Konstruktor
+        first = null;    // Lista nie ma jeszcze elementów
+        last = null;
+    }
+
+    public boolean isEmpty() {    // Zwraca true, jeżeli lista jest pusta
+        return (first == null);
+    }
+
+    public void insertFirst(int value) {// Wstawienie na poczatek listy
+        DListElem newElem = new DListElem(value);
+
+        if (isEmpty()) last = newElem; //Wstawiamy pierwszy element listy
+        else first.previous = newElem; //Poprzedni pierwszego to teraz nowy element
+
+        newElem.next = first; //Nastepnym elementem wstawionego jest byly pierwszy
+        first = newElem; //Wstawiony staje sie pierwszym
+    }
+
+    public void insertLast(int value) {  // Wstawienie na koniec listy
+        DListElem newElem = new DListElem(value);
+        if (isEmpty()) first = newElem; //Wstawiamy pierwszy element listy
+        else {
+            last.next = newElem; //Nastepny ostatniego to nowy element
+            newElem.previous = last; //Poprzedni wstawionego to byly ostatni
+        }
+        last = newElem; //Wstawiony staje sie ostatnim
+    }
+
+
+    public DListElem deleteFirst() {    // Usunięcie pierwszego elementu listy
+        if (isEmpty()) return null;
+
+        DListElem temp = first;
+        if (first.next == null) last = null; //Byl tylko jeden element na liscie
+        else first.next.previous = null; //Drugi element nie bedzie mial poprzednika
+        first = first.next; //Pierwszym elementem bedzie byly drugi element
+        return temp;
+    }
+
+    public DListElem deleteLast() {  // Usunięcie ostatniego elementu listy
+        if (isEmpty()) return null;
+
+        DListElem temp = last;
+        if (first.next == null) first = null; //Byl tylko jeden element na liscie
+        else last.previous.next = null; //Przedostatni element nie bedzie mial nastepnika
+        last = last.previous; //Ostatnim elementem bedzie bylu przedostatni element
+        return temp;
+    }
+
+    public void print() {
+        System.out.print("Lista: ");
+        DListElem current = first;   // Zaczynamy na początku listy
+        while (current != null) {  // Dopóki nie koniec listy...
+            System.out.print(current.toString() + " ");
+            current = current.next;  // ...przechodzimy do następnego elementu.
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        DoublyLinkedList theList = new DoublyLinkedList();
+
+        theList.insertFirst(22);       // wstawiamy na początek
+        theList.insertFirst(44);
+        theList.insertFirst(66);
+
+        theList.insertLast(11);        // wstawiamy na koniec
+        theList.insertLast(33);
+        theList.insertLast(55);
+
+        theList.print();         // wypisujemy zawartość listy
+
+        theList.deleteFirst();         // usuwamy pierwsze dwa elementy
+        theList.deleteFirst();
+
+        theList.print();         // wypisujemy ponownie
+
+        theList.deleteLast(); //usuwamy ostatni element
+
+        theList.print();         // wypisujemy ponownie
+
+    }
+}
+
+
+
+SCIEZKA: A3\dwustronna_4\FirstLastLinkedList.java
+----------------------------------------------------
+package org.burbelo2.A3.dwustronna_4;
+
+// lista powiazana dwustronna
+public class FirstLastLinkedList {
+    private ListElem first;  // Referencja do pierwszego elementu listy
+    private ListElem last;   // Referencja do ostatniego elementu listy
+
+    public FirstLastLinkedList() { // Konstruktor
+        first = null;    // Lista nie ma jeszcze elementów
+        last = null;
+    }
+
+    public boolean isEmpty() {   // Zwraca true, jeżeli lista jest pusta
+        return (first == null);
+    }
+
+    public void insertFirst(int value) {// Wstawienie na poczatek listy
+        ListElem newElem = new ListElem(value);
+        if (isEmpty()) last = newElem;
+        newElem.next = first;
+        first = newElem;
+    }
+
+    public void insertLast(int value) {  // Wstawienie na koniec listy
+        ListElem newElem = new ListElem(value);
+        if (isEmpty()) first = newElem;
+        else last.next = newElem;
+        last = newElem;
+    }
+
+    public ListElem deleteFirst() {   // Usunięcie pierwszego elementu listy
+        if (isEmpty()) return null;
+        ListElem temp = first;
+        if (first.next == null) last = null;
+        first = first.next;
+        return temp;
+    }
+
+// -------------------------------------------------------------
+
+    public void print() {
+        System.out.print("Lista (początek-->koniec): ");
+        ListElem current = first;   // Zaczynamy na początku listy
+        while (current != null) {    // Dopóki nie koniec listy...
+            System.out.print(current.toString() + " ");
+            current = current.next;  // ...przechodzimy do następnego elementu.
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        FirstLastLinkedList theList = new FirstLastLinkedList();
+
+        theList.insertFirst(22);       // wstawiamy na początek
+        theList.insertFirst(44);
+        theList.insertFirst(66);
+
+        theList.insertLast(11);        // wstawiamy na koniec
+        theList.insertLast(33);
+        theList.insertLast(55);
+
+        theList.print();         // wypisujemy zawartość listy
+
+        theList.deleteFirst();         // usuwamy pierwsze dwa elementy
+        theList.deleteFirst();
+
+        theList.print();         // wypisujemy ponownie
+
+    }
+}
+
+
+
+SCIEZKA: A3\dwustronna_4\ListElem.java
+-----------------------------------------
+package org.burbelo2.A3.dwustronna_4;
+
+public class ListElem {
+    public int iData;              // Dana w elemencie listy (liczba calkowita)
+    public ListElem next;          // Referencja do następnego elementu listy
+
+    public ListElem(int iData) {// konstruktor
+        this.iData = iData;   // Inicjalizacja danych
+        next = null; //Pole next ma na poczatku wartosc null
+    }
+
+    public String toString() {
+        return Integer.toString(iData);
+    }
+}
+
+
+SCIEZKA: A3\jednostronna_3\LinkedList.java
+---------------------------------------------
+package org.burbelo2.A3.jednostronna_3;
+
+public class LinkedList {
+    private ListElem first;  // Referencja do pierwszego elementu listy
+
+    public LinkedList() {// Konstruktor
+        first = null;    // Lista nie ma jeszcze elementów
+    }
+
+    public boolean isEmpty() {   // Zwraca true, jeżeli lista jest pusta
+        return (first == null);
+    }
+
+    public ListElem getFirst() {
+        return first;
+    }
+
+    public void insertFirst(int value) {
+        ListElem newElem = new ListElem(value);
+        if (!isEmpty()) newElem.next = first;       // newElem --> dotychczasowy pierwszy element
+        first = newElem;            // first --> newElem
+    }
+
+    public boolean find(int elem) {   // Wyszukiwanie elementu
+        if (isEmpty()) return false;
+
+        ListElem current = first;  // Rozpoczynamy od pierwszego elementu
+        while (current.iData != elem) {
+            if (current.next == null) return false;
+            else current = current.next;
+        }
+        return true;
+    }
+
+    public ListElem deleteFirst() {   // Usunięcie pierwszego elementu listy
+        if (isEmpty()) {
+            return null;
+        }
+        ListElem temp = first;
+        first = first.next;
+        return temp;
+    }
+
+    public ListElem delete(int elem) {  // usuwanie elementu z listy
+        if (isEmpty()) return null;
+
+        ListElem current = first;
+        ListElem previous = null;
+
+        while (current.iData != elem) {
+            if (current.next == null) return null; //Nie znalazl elementu
+            else {
+                previous = current;     // Przechodzimy do następnego elementu
+                current = current.next;
+            }
+        }
+        // Usuwamy znaleziony element
+        if (previous == null)  // jeżeli jest to pierwszy element...
+            first = first.next; // ...zmieniamy pole first
+        else                  // jeżeli nie jest to pierwszy
+            previous.next = current.next;   // Usuwamy aktualny element przez jego pominiecie
+
+        return current; //Zwracamy usuniety element
+    }
+
+    public LinkedListIterator iterator() {
+        return new LinkedListIterator(this);
+    }
+// -------------------------------------------------------------
+
+    public void print() {
+        System.out.print("Lista (początek-->koniec): ");
+        LinkedListIterator iterator = this.iterator();
+
+        while (iterator.hasNext()) {  // Dopóki nie koniec listy...
+            ListElem elem = iterator.next();
+            System.out.print(elem.toString() + " "); // ...wypisujemy dane i...
+        }
+        System.out.println();
+    }
+
+    public void print2() {
+        System.out.print("Lista (początek-->koniec): ");
+        ListElem current = first;   // Zaczynamy na początku listy
+        while (current != null) {    // Dopóki nie koniec listy...
+            System.out.print(current.toString() + " ");
+            current = current.next;  // ...przechodzimy do następnego elementu.
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        LinkedList theList = new LinkedList();  // Tworzymy listę
+
+        theList.insertFirst(22);      // wstawiamy 4 elementy
+        theList.insertFirst(44);
+        theList.insertFirst(66);
+        theList.insertFirst(88);
+
+        theList.print();              // wypisujemy zawartość listy
+
+        int liczba = 44;
+        boolean wynik = theList.find(liczba);   // Szukamy elementu: 44
+        if (wynik) System.out.println("Znaleziono element " + liczba);
+        else System.out.println("Nie znaleziono elementu " + liczba);
+
+        ListElem dElem = theList.delete(66);  // Usuwamy element
+        if (dElem != null) System.out.println("Usunięto element o kluczu " + dElem.iData);
+        else System.out.println("Nie można usunąć elementu");
+
+        theList.print();   // Wypisujemy listę
+
+        theList.print2();
+
+        theList.deleteFirst();
+        theList.print2();
+    }
+}
+
+
+
+
+SCIEZKA: A3\jednostronna_3\LinkedListIterator.java
+-----------------------------------------------------
+package org.burbelo2.A3.jednostronna_3;
+
+public class LinkedListIterator {
+    private ListElem currentElem;
+
+    public LinkedListIterator(LinkedList linkedList) {
+        currentElem = linkedList.getFirst();
+    }
+
+    public boolean hasNext() {
+        if (currentElem == null) return false;
+        return currentElem != null;
+    }
+
+    public ListElem next() {
+        if (currentElem == null) return null;
+        ListElem currElem = currentElem;
+        currentElem = currentElem.next;
+        return currElem;
+    }
+}
+
+
+
+SCIEZKA: A3\jednostronna_3\ListElem.java
+-------------------------------------------
+package org.burbelo2.A3.jednostronna_3;
+
+public class ListElem {
+    public int iData;              // Dana w elemencie listy (liczba calkowita)
+    public ListElem next;          // Referencja do następnego elementu listy
+
+    public ListElem(int iData) {// konstruktor
+        this.iData = iData;   // Inicjalizacja danych
+        next = null; //Pole next ma na poczatku wartosc null
+    }
+
+    public String toString() {
+        return Integer.toString(iData);
+    }
+}
+
+
+SCIEZKA: A4\_3\ListElem.java
+-------------------------------
+package org.burbelo2.A4._3;
+
+public class ListElem {
+    public int iData;              // Dana w elemencie listy (liczba calkowita)
+    public ListElem next;          // Referencja do następnego elementu listy
+
+    public ListElem(int iData) { // konstruktor
+        this.iData = iData;   // Inicjalizacja danych
+        next = null; //Pole next ma na poczatku wartosc null
+    }
+
+    public String toString() {
+        return Integer.toString(iData);
+    }
+}
+
+
+SCIEZKA: A4\_3\SortedLinkedList.java
+---------------------------------------
+package org.burbelo2.A4._3;
+
+import java.util.Random;
+
+public class SortedLinkedList {
+    private ListElem first;  // Referencja do pierwszego elementu listy
+
+    public SortedLinkedList() { // Konstruktor
+        first = null;    // Lista nie ma jeszcze elementów
+    }
+
+    public boolean isEmpty() {     // Zwraca true, jeżeli lista jest pusta
+        return (first == null);
+    }
+
+    public void insertFirst(int value) {
+        ListElem newElem = new ListElem(value);
+        newElem.next = first;       // newElem --> dotychczasowy pierwszy element
+        first = newElem;            // first --> newElem
+    }
+
+
+    public void insert(int value) { // Wstawianie z zachowaniem porządku
+        ListElem newElem = new ListElem(value);
+        ListElem previous = null;
+        ListElem current = first;            // rozpoczynamy od początku listy
+
+        // dopóki nie koniec listy i elementy sa mniejsze niz value
+        while (current != null && newElem.iData > current.iData) {
+            previous = current;
+            current = current.next;   // Przechodzimy do następnego elementu
+        }
+
+        if (previous == null) first = newElem;   // Znalazl na poczatku listy
+        else previous.next = newElem; /// nie na początku...
+        newElem.next = current;
+    }
+
+// -------------------------------------------------------------
+
+    public ListElem find(int elem) {    // Wyszukiwanie elementu
+        if (isEmpty()) return null;
+
+        ListElem current = first;  // Rozpoczynamy od pierwszego elementu
+        while (current.iData != elem) {
+            if (current.next == null) return null;
+            else
+                current = current.next;
+        }
+        return current;
+    }
+// -------------------------------------------------------------
+
+    public ListElem deleteFirst() {  // Usunięcie pierwszego elementu listy
+        if (isEmpty())
+            return null;
+        ListElem temp = first;
+        first = first.next;
+        return temp;
+    }
+
+    public ListElem delete(int elem) {  // usuwanie elementu z listy
+        if (isEmpty()) return null;
+
+        ListElem current = first;
+        ListElem previous = null;
+
+        while (current.iData != elem) {
+            if (current.next == null) return null; //Nie znalazl elementu
+            else {
+                previous = current;     // Przechodzimy do następnego elementu
+                current = current.next;
+            }
+        }
+        // Usuwamy znaleziony element
+        if (previous == null)  // jeżeli jest to pierwszy element...
+            first = first.next; // ...zmieniamy pole first
+        else                  // jeżeli nie jest to pierwszy
+            previous.next = current.next;   // Usuwamy aktualny element przez jego pominiecie
+
+        return current; //Zwracamy usuniety element
+    }
+// -------------------------------------------------------------
+
+    public void print() {
+        System.out.print("Lista (początek-->koniec): ");
+        ListElem current = first;   // Zaczynamy na początku listy
+        while (current != null)      // Dopóki nie koniec listy...
+        {
+            System.out.print(current.toString() + " ");
+            current = current.next;  // ...przechodzimy do następnego elementu.
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        // Tworzymy listę
+        SortedLinkedList theSortedList = new SortedLinkedList();
+
+        Random rand = new Random();
+        for (int j = 0; j < 10; j++) { // wypełniamy ją elementami losowymi
+            int number = rand.nextInt(100);
+            theSortedList.insert(number);
+        }
+
+        //Wypisujemy liste
+        theSortedList.print();
+    }
+}
+
+
+
+SCIEZKA: A5\BSTree.java
+--------------------------
+package org.burbelo2.A5;
+
+
+//Klasa definujaca drzewo poszukiwan binarnych
+
+import java.util.ArrayList;
+
+
+public class BSTree {
+    private TreeNode root;    // pierwszy węzeł drzewa
+
+    public BSTree() {   // konstruktor
+        root = null;
+    }
+
+    public TreeNode getRoot() {
+        return root;
+    }
+
+    public void insert(int elem) {
+        TreeNode newNode = new TreeNode();    // tworzymy nowy węzeł
+        newNode.iData = elem;        // zapisujemy w nim dane
+        if (root == null)
+            root = newNode; //Jesli drzewo jest puste
+        else {//Drzewo ma jednak korzen
+            TreeNode current = root;       // zaczynamy poszukiwania od korzenia
+            while (true) {               // (zakończenie pętli wewnątrz za pomoca return)
+                TreeNode parent = current;
+                if (elem < current.iData) { // czy idziemy w lewo?
+                    current = current.left;
+                    if (current == null) { // jeśli nie ma lewego,
+                        parent.left = newNode; // wstawiamy po lewej stronie
+                        newNode.parent = parent;
+                        return;
+                    }
+                } else {  // idziemy na prawo
+                    current = current.right;
+                    if (current == null) { //jesli nie ma prawego
+                        parent.right = newNode; // wstawiamy po prawej stronie
+                        newNode.parent = parent;
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    public boolean find(int elem) {   //sprawdzenie czy w drzewie jest element: elem
+        if (root == null) return false;       //puste drzewo
+
+        TreeNode current = root;               // zaczynamy od korzenia drzewa
+        while (current.iData != elem) {        // dopóki nie odnaleziono,
+            if (elem < current.iData)         // czy przechodzimy na lewo?
+                current = current.left;
+            else                            // na prawo
+                current = current.right;
+            if (current == null)             // jeśli brak potomka,
+                return false;                 // nie odnaleziono elementu
+        }
+        return true; // odnaleziono element
+    }
+
+    private TreeNode getSuccessor(TreeNode node) {//Wyliczenie nastepnika wezla
+        TreeNode current = node.right;
+        while (current.left != null) { //Idziemy w lewy dolny lisc podrzewa
+            current = current.left;
+        }
+        return current;
+    }
+
+    private void deleteWithoutChilds(TreeNode current) { //Usuniecie wezla bez potomkow
+        if (current == root) {           // jeśli to korzeń,
+            root = null;                 // opróżniamy drzewo
+        } else {
+            if (current.parent.left == current) { //usuwany byl lewym synem ojca
+                current.parent.left = null;    // odłączamy usuwany węzeł
+            } else {//byl prawym synem ojca
+                current.parent.right = null;  // odłączamy usuwany węzeł
+            }
+            current.parent = null; /////////////////////////////////////////////
+        }
+    }
+
+    private void deleteWithOneLeftChild(TreeNode current) {//Usuniecie wezla z jednym lewym potomkiem
+        if (current == root) {
+            root = current.left;
+        } else {
+            if (current.parent.left == current) {//usuwany byl lewym synem ojca
+                current.parent.left = current.left;
+            } else {//byl prawym synem ojca
+                current.parent.right = current.left;
+            }
+            current.left.parent = current.parent;
+        }
+    }
+
+    private void deleteWithOneRightChild(TreeNode current) { //Usuniecie wezla z jednym prawym potomkiem
+        if (current == root) {
+            root = current.right;
+        } else {
+            if (current.parent.left == current) {//usuwany byl lewym synem ojca
+                current.parent.left = current.right;
+            } else {//byl prawym synem ojca
+                current.parent.right = current.right;
+            }
+            current.right.parent = current.parent;
+        }
+    }
+
+    private void deleteWithTwoChilds(TreeNode current) {//Usuniecie wezla z dwoma potomkami
+        TreeNode successor = getSuccessor(current); //Wyszukanie nastepnika usuwanego wezla
+
+        if (successor.left == null && successor.right == null) //nastepnik nie ma potomkow
+            deleteWithoutChilds(successor);
+        else //nastepnik ma jednego prawego potomka
+            deleteWithOneRightChild(successor);
+
+        TreeNode parentCurr = current.parent; //jesli current==root, to jego rodzicem jest null
+
+        //Wymiana usuwanego wezla na jego nastepnik
+
+        if (current != root) {//parentCurr dla roota jest null, wiec nie da sie uzyskac left/right dla nulla
+            if (parentCurr.left == current)
+                parentCurr.left = successor;
+            else //(parentCurr.right==current)
+                parentCurr.right = successor;
+        }
+
+        successor.left = current.left;
+        successor.right = current.right;
+
+        successor.parent = parentCurr;
+        if (successor.left != null)
+            successor.left.parent = successor;
+        if (successor.right != null)
+            successor.right.parent = successor;
+
+        if (current == root)//po usunieciu roota succesor jest nowym rootem
+            root = successor;
+    }
+
+    public boolean delete(int elem) {// usunięcie węzła o podanej wartości elementu
+        if (root == null) return false;       //puste drzewo
+
+        TreeNode current = root;
+
+        while (current.iData != elem) {       // szukamy węzła
+            if (elem < current.iData)         // czy przechodzimy w lewo?
+                current = current.left;
+            else                            // jednak na prawo       
+                current = current.right;
+
+            if (current == null)             // koniec szukania i ...
+                return false;                // ... nie znaleziono węzła
+        }
+
+        // znaleziono węzeł do usunięcia
+        if (current.left == null && current.right == null) {// usuniecie w przypadku braku potomkow
+            deleteWithoutChilds(current);
+        } else if (current.right == null) {//jeśli brak prawego potomka, zastępujemy węzeł lewym poddrzewem
+            deleteWithOneLeftChild(current);
+        } else if (current.left == null) {// jeśli brak lewego potomka, zastępujemy węzeł prawym poddrzewem
+            deleteWithOneRightChild(current);
+        } else { // węzeł ma dwa potomki, zastępujemy go zatem jego następnikiem
+            deleteWithTwoChilds(current);
+        }
+
+        return true;
+    }
+
+    public void view(TreeNode node, int level) {//wizualizacja tekstowa drzewa
+        if (node == null) return;
+        for (int i = 0; i < level; i++) System.out.print("- ");
+        System.out.println(node.iData);
+        view(node.left, level + 1);
+        view(node.right, level + 1);
+    }
+
+    //Kopiowanie BST do tablicy dynamicznej
+    private void copyBSTreeToArrayList(TreeNode node, ArrayList<TreeNode> nodeList) {
+        if (node.left != null) copyBSTreeToArrayList(node.left, nodeList);
+        nodeList.add(node);
+        if (node.right != null) copyBSTreeToArrayList(node.right, nodeList);
+    }
+
+    public BSTreeIterator iterator() {//Pobranie iteratora drzewa
+        ArrayList<TreeNode> nodeList = new ArrayList<TreeNode>();
+        if (root != null) {
+            copyBSTreeToArrayList(root, nodeList);
+        }
+        return new BSTreeIterator(nodeList);
+    }
+
+
+    public void print() {//Przegladanie drzewa wraz z wypisywaniem elementow
+        System.out.print("BST:");
+        BSTreeIterator iterator = this.iterator();
+
+        while (iterator.hasNext()) {     // Dopóki nie koniec elementow
+            TreeNode node = iterator.next();
+            System.out.print(node.toString()); // ...wypisujemy dane i...
+            System.out.print(" ");
+        }
+        System.out.println();
+    }
+
+
+    public static void main(String[] args) {//test drzewa BST
+        BSTree tree = new BSTree();
+
+        //Wstawianie elementow
+        tree.insert(50);
+        tree.insert(25);
+        tree.insert(75);
+        tree.insert(12);
+        tree.insert(37);
+        tree.insert(43);
+        tree.insert(30);
+        tree.insert(33);
+        tree.insert(87);
+        tree.insert(63);
+        tree.insert(97);
+
+        tree.view(tree.getRoot(), 0);
+
+        System.out.println("\n\t<< del(50) >>");
+        tree.delete(50);
+        tree.view(tree.getRoot(), 0);
+
+        tree.print();
+
+        boolean result1 = tree.find(33);
+        System.out.println("Wynik wyszukania 33:" + result1);
+
+        boolean result2 = tree.find(40);
+        System.out.println("Wynik wyszukania 40:" + result2);
+
+        System.out.println("\n\t<< del(37) >>");
+        tree.delete(37);
+        tree.view(tree.getRoot(), 0);
+        System.out.println("\n");
+
+        System.out.println("\n\t<< del(43) >>");
+        tree.delete(43);
+        tree.view(tree.getRoot(), 0);
+        System.out.println("\n");
+
+        System.out.println("\n\t<< del(25) >>");
+        tree.delete(25);
+        tree.view(tree.getRoot(), 0);
+        System.out.println("\n");
+
+        tree.print();
+    }
+}
+
+
+
+SCIEZKA: A5\BSTreeIterator.java
+----------------------------------
+package org.burbelo2.A5;
+
+import java.util.ArrayList;
+
+//Iterator do drzewa BST
+
+public class BSTreeIterator {
+    private ArrayList<TreeNode> nodeList;
+    private int currentNodeIndex;
+
+    public BSTreeIterator(ArrayList<TreeNode> nodeList) {
+        currentNodeIndex = 0;
+        this.nodeList = nodeList;
+    }
+
+    public boolean hasNext() {
+        if (currentNodeIndex > nodeList.size() - 1) return false;
+        else return true;
+    }
+
+    public TreeNode next() {
+        if (currentNodeIndex == nodeList.size())
+            return null;
+        TreeNode currentNode = nodeList.get(currentNodeIndex);
+        if (currentNodeIndex < nodeList.size()) currentNodeIndex++;
+        return currentNode;
+    }
+}
+
+
+
+SCIEZKA: A5\TreeNode.java
+----------------------------
+package org.burbelo2.A5;
+
+
+//Klasa definiuje wezel drzewa poszukiwan binarnych
+
+public class TreeNode {
+    public int iData;         // Element danych
+    public TreeNode parent;       // Rodzic węzła
+    public TreeNode left;         // Lewy potomek węzła
+    public TreeNode right;        // Prawy lewy potomek węzła
+
+    public TreeNode() {
+        iData = 0;
+        parent = null;
+        left = null;
+        right = null;
+    }
+
+    public String toString() {
+        return "{" + iData + "}";
+    }
+}
+
+
+
+SCIEZKA: A6\IHashTable.java
+------------------------------
+package org.burbelo2.A6;
+
+import java.util.LinkedList;
+
+
+/* Implementacja tablicy mieszajacej z metoda lancuchowa rozwiazywania kolizji
+ * Jest to implementacja zbioru liczb calkowitych o bardzo szybkim dostepie
+ */
+
+public class IHashTable {
+    private LinkedList[] hashArray;    // tablica mieszajaca
+    private int arraySize; //rozmiar tablicy mieszajacej
+
+    public IHashTable(int size) {     // konstruktor
+        arraySize = size;
+        hashArray = new LinkedList[size];
+
+        for (int i = 0; i < size; i++) {//Utworzenie pustych list na kazdym miejscu w tablicy mieszajacej
+            hashArray[i] = new LinkedList();
+        }
+    }
+
+    public LinkedList getLinkedList(int index) {//Zwrocenie listy o podanym numerze z tablicy mieszajacej
+        return hashArray[index];
+    }
+
+    public int size() {//Zwrocenie rozmiaru tablicy mieszajacej
+        return arraySize;
+    }
+
+    private int hashFunc(int elem) {// funkcja mieszajaca
+        return elem % arraySize;
+    }
+
+    public void insert(int data) {// wstaw element do tablicy mieszajacej
+        int hashVal = hashFunc(data);   // oblicz indeks
+        if (!hashArray[hashVal].contains(data)) {//Sprawdz czy element jest juz na liscie
+            hashArray[hashVal].addFirst(data); // wstaw na liste na pozycji hashVal
+        }
+    }
+
+    public void delete(int elem) {    // usuń element z tablicy mieszajacej
+        int hashVal = hashFunc(elem);   // oblicz indeks
+        hashArray[hashVal].remove((Object) elem); // usuń element listy
+    }
+
+    public boolean find(int elem) { // sprawdz czy element jest w tablicy mieszajacej
+        int hashVal = hashFunc(elem);   // oblicz indeks
+        return hashArray[hashVal].contains(elem);
+    }
+
+
+    public IHashTableIterator iterator() { //Utworzenie iteratora
+        return new IHashTableIterator(this);
+    }
+
+    public void print() {//Przegladanie tablicy mieszajacej wraz z wypisywaniem elementow
+        System.out.print("Tablica mieszajaca:");
+        IHashTableIterator iterator = this.iterator();
+
+        while (iterator.hasNext()) {   // Dopóki nie koniec elementow
+            Object elem = iterator.next();
+            System.out.print(elem.toString()); // ...wypisujemy dane i...
+            System.out.print(" ");
+        }
+        System.out.println();
+    }
+
+    public void print2() {
+        for (int i = 0; i < size(); i++)
+            for (Object val : getLinkedList(i))
+                System.out.print(val.toString() + " ");
+        System.out.println();
+    }
+
+
+    public static void main(String[] args) { //test tablicy mieszjacej
+        IHashTable hashTable = new IHashTable(10);
+
+        hashTable.insert(1);
+        hashTable.insert(11);
+        hashTable.insert(2);
+        hashTable.insert(32);
+        hashTable.insert(42);
+        hashTable.insert(3);
+        hashTable.insert(33);
+        hashTable.insert(4);
+        hashTable.insert(3);
+
+        hashTable.print();
+        hashTable.print2();
+
+        boolean result1 = hashTable.find(3);
+        System.out.println("Wynik wyszukiwania 3:" + result1);
+
+        hashTable.delete(3);
+
+        hashTable.print();
+        hashTable.print2();
+//
+        boolean result2 = hashTable.find(3);
+        System.out.println("Wynik wyszukiwania 3:" + result2);
+    }
+}
+
+
+SCIEZKA: A6\IHashTableIterator.java
+--------------------------------------
+package org.burbelo2.A6;
+
+import java.util.Iterator;
+
+/*
+ Implementacja iteratora dla tablicy mieszajacej IHashTable
+ */
+
+public class IHashTableIterator {
+    private IHashTable hashTable; //Tablica mieszjaca dla ktorej jest ten iterator
+    private int size; //Rozmiar tablicy mieszajacej
+    private int listIndex; //Numer aktualnej listy na ktora wskazuje iterator
+    private Iterator listIterator; //Iterator aktualnej listy na ktora wskazuje iterator tablicy mieszajacej
+
+    public IHashTableIterator(IHashTable hashTable) {
+        this.hashTable = hashTable;
+        listIndex = 0;
+        size = hashTable.size();
+        listIterator = hashTable.getLinkedList(listIndex).iterator();
+    }
+
+    public boolean hasNext() { //Sprawdzenie, czy w tablicy mieszajacej jest jeszcze nastepny element
+        if (listIterator.hasNext()) return true; //Na biezacej liscie jest nastepny element
+
+        int locListIndex = listIndex;
+        Iterator locListIterator = listIterator;
+        while (true) {//Poszukiwanie listy z elementami
+            locListIndex++;
+            if (locListIndex == size) return false; //Nie znaleziono listy niepustej, zatem brak nastepnego elementu
+            locListIterator = hashTable.getLinkedList(locListIndex).iterator(); //Pobranie iteratora dla kolejnej listy
+            if (locListIterator.hasNext()) return true; //Znalazl sie nastepny element
+        }
+    }
+
+    public Object next() {//Pobranie kolejnego elementu z tablicy mieszajacej
+        if (listIterator.hasNext()) {//Czy na aktualnej liscie jest nastepny element
+            return listIterator.next(); //Pobranie kolejnego elementu z biezacej listy
+        } else {
+            while (!listIterator.hasNext()) {//Dopoki list jest pusta (poszukowanie listy niepustej)
+                listIndex++;
+                if (listIndex == size) return null; //Nie znaleziono listy niepustej, zatem brak nastepnego elementu
+                listIterator = hashTable.getLinkedList(listIndex).iterator(); //Pobranie iteratora dla kolejnej listy
+            }
+            return listIterator.next();
+        }
+    }
+}
+
+
+
+SCIEZKA: B1\_3\ArrayListStack.java
+-------------------------------------
+package org.burbelo2.B1._3;
+
+import java.util.ArrayList;
+
+//Implementacja stosu liczb calkowitych za pomoca tablicy dynamicznej ArrayList przez OSADZANIE
+public class ArrayListStack {
+    private ArrayList<Integer> intStack;
+
+    public ArrayListStack() {   // konstruktor
+        intStack = new ArrayList<Integer>();
+    }
+
+    public void push(int elem) {  // odkłada element na szczyt stosu
+        intStack.add(elem);
+    }
+
+    public int pop() {// pobiera element ze szczytu stosu
+        int topElem = intStack.get(intStack.size() - 1); //Pobiera ostatni element tablicy dynamicznej
+        intStack.remove(intStack.size() - 1); //usuwa ostatni element
+        return topElem; //Zwraca ostatni element
+    }
+
+    public int peek() {// podgląda wartość na szczycie stosu
+        return intStack.get(intStack.size() - 1); //Zwraca ostatni element
+    }
+
+    public boolean isEmpty() {   // zwraca true, jeżeli stos pusty
+        return intStack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        ArrayListStack theStack = new ArrayListStack();  // tworzymy nowy stos
+        theStack.push(20);     // odkładamy elementy na stosie
+        theStack.push(40);
+        theStack.push(60);
+        theStack.push(80);
+        theStack.push(81);
+
+        while (!theStack.isEmpty()) {   // dopóki stos nie jest pusty...
+            int value = theStack.pop(); // ...pobieramy z niego elementy
+            System.out.println(value + " ");      // wypisanie elementu
+        }
+        System.out.println("");
+    }
+}
+
+
+
+SCIEZKA: B2\_3\LinkedListStack.java
+--------------------------------------
+package org.burbelo2.B2._3;
+
+import java.util.LinkedList;
+
+//Implementacja stosu liczb calkowitych za pomoca listy powiazanej LinkedList przez OSADZANIE
+public class LinkedListStack {
+    private LinkedList<Integer> intStack;
+
+    public LinkedListStack() {   // konstruktor
+        intStack = new LinkedList<Integer>();
+    }
+
+    public void push(int elem) {   // odkłada element na szczyt stosu
+        intStack.push(elem);
+    }
+
+    public int pop() {// pobiera element ze szczytu stosu
+        return intStack.pop();
+    }
+
+    public int peek() { // podgląda wartość na szczycie stosu
+        return intStack.peek();
+    }
+
+    public boolean isEmpty() {   // zwraca true, jeżeli stos pusty
+        return intStack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        LinkedListStack theStack = new LinkedListStack();
+        theStack.push(20);     // odkładamy elementy na stosie
+        theStack.push(40);
+        theStack.push(60);
+        theStack.push(80);
+
+        while (!theStack.isEmpty()) {   // dopóki stos nie jest pusty...
+            long value = theStack.pop(); // ...pobieramy z niego elementy
+            System.out.print(value + "\n");      // wypisanie elementu
+        }
+        System.out.println("");
+    }
+}
+
+
+
+SCIEZKA: B3\_3\ArrayListQueue.java
+-------------------------------------
+package org.burbelo2.B3._3;
+//Implementacja kolejki liczb calkowitych za pomoca klasy ArrayList przez OSADZANIE
+
+import java.util.ArrayList;
+
+public class ArrayListQueue {
+    private ArrayList<Integer> intQueue;
+
+    public ArrayListQueue() {        // konstruktor
+        intQueue = new ArrayList<Integer>();
+    }
+
+    public void insert(int elem) {  // wstawia element na koniec kolejki
+        intQueue.add(elem);
+    }
+
+    public int remove() {      // usuwa element z początku kolejki
+        int firstElem = intQueue.get(0).intValue();
+        intQueue.remove(0);
+        return firstElem;
+    }
+
+    public int peek() {    // podgląda element na początku kolejki
+        return intQueue.get(0).intValue();
+    }
+
+    public boolean isEmpty() {  // zwraca true, jeżeli kolejka pusta
+        return intQueue.isEmpty();
+    }
+
+    public int size() {        // zwraca liczbę elementów w kolejce
+        return intQueue.size();
+    }
+
+    public static void main(String[] args) {
+        ArrayListQueue theQueue = new ArrayListQueue();
+
+        System.out.println("Wstawiam: 10");
+        theQueue.insert(10);
+        System.out.println("Wstawiam: 20");
+        theQueue.insert(20);
+        System.out.println("Wstawiam: 30");
+        theQueue.insert(30);
+        System.out.println("Wstawiam: 40");
+        theQueue.insert(40);
+
+        int elem = theQueue.remove();              // usuwamy 3 elementy
+        System.out.println(" Usuwam: " + elem);
+        System.out.println(" Usuwam: " + theQueue.remove());
+        System.out.println(" Usuwam: " + theQueue.remove());
+
+        System.out.println("Wstawiam: 50");
+        theQueue.insert(50);
+        System.out.println("Wstawiam: 60");
+        theQueue.insert(60);
+        System.out.println("Wstawiam: 70");
+        theQueue.insert(70);
+        System.out.println("Wstawiam: 80");
+        theQueue.insert(80);
+
+        while (!theQueue.isEmpty()) {  // usuwamy i wypisujemy wszystkie elementy
+            System.out.println(" Usuwam: " + theQueue.remove());
+        }
+        System.out.println("");
+    }
+}
+
+
+
+
+SCIEZKA: B4\_3\LinkedListQueue.java
+--------------------------------------
+package org.burbelo2.B4._3;
+//Implementacja kolejki liczb calkowitych za pomoca klasy LinkedList przez OSADZANIE
+
+import java.util.LinkedList;
+
+public class LinkedListQueue {
+    private LinkedList<Integer> intQueue;
+
+    public LinkedListQueue() {       // konstruktor
+        intQueue = new LinkedList<Integer>();
+    }
+
+    public void insert(int elem) {  // wstawia element na koniec kolejki
+        intQueue.addLast(elem);
+    }
+
+    public int remove() {      // usuwa element z początku kolejki
+        int firstElem = intQueue.get(0).intValue();
+        intQueue.removeFirst();
+        return firstElem;
+    }
+
+    public int peek() {    // podgląda element na początku kolejki
+        return intQueue.peekFirst().intValue();
+    }
+
+    public boolean isEmpty() {   // zwraca true, jeżeli kolejka pusta
+        return intQueue.isEmpty();
+    }
+
+    public int size() {         // zwraca liczbę elementów w kolejce
+        return intQueue.size();
+    }
+
+    public static void main(String[] args) {
+        LinkedListQueue theQueue = new LinkedListQueue();  // kolejka
+
+        System.out.println("Wstawiam: 10");
+        theQueue.insert(10);
+        System.out.println("Wstawiam: 20");
+        theQueue.insert(20);
+        System.out.println("Wstawiam: 30");
+        theQueue.insert(30);
+        System.out.println("Wstawiam: 40");
+        theQueue.insert(40);
+
+        int elem = theQueue.remove();              // usuwamy 3 elementy
+        System.out.println(" Usuwam: " + elem);
+        System.out.println(" Usuwam: " + theQueue.remove());
+        System.out.println(" Usuwam: " + theQueue.remove());
+
+        System.out.println("Wstawiam: 50");
+        theQueue.insert(50);
+        System.out.println("Wstawiam: 60");
+        theQueue.insert(60);
+        System.out.println("Wstawiam: 70");
+        theQueue.insert(70);
+        System.out.println("Wstawiam: 80");
+        theQueue.insert(80);
+
+        while (!theQueue.isEmpty()) { // usuwamy i wypisujemy wszystkie elementy
+            System.out.println(" Usuwam: " + theQueue.remove());
+        }
+        System.out.println("");
+    }
+}
+
+
+
+
+SCIEZKA: B5\_4\ArrayListList.java
+------------------------------------
+package org.burbelo2.B5._4;
+
+import java.util.ArrayList;
+
+public class ArrayListList {
+
+    private ArrayList<Object> oList;
+
+    public ArrayListList() {          // konstruktor
+        oList = new ArrayList<Object>();
+    }
+
+    public boolean addLast(Object elem) {  // dodawanie elementow
+        return oList.add(elem);
+    }
+
+    public Object removeLast() {  // usuwanie elementow
+        int lastIndex = oList.size() - 1;
+        return oList.remove(lastIndex);
+    }
+
+    public Object get(int index) { // pobieranie elementu o danym indeksie
+        return oList.get(index);
+    }
+
+    public int find(Object elem) { // wyszukiwanie elementow
+        return oList.indexOf(elem);
+    }
+
+    public int size() { // rozmiar listy
+        return oList.size();
+    }
+
+    public void print() { // wypisywanie listy
+        for (int i = 0; i < oList.size(); i++) {
+            System.out.print(oList.get(i) + " ");
+        }
+        System.out.println("");
+    }
+
+    public static void main(String[] args) {
+        ArrayListList theList = new ArrayListList();
+
+        theList.addLast("elem0");
+        theList.addLast("elem1");
+        theList.addLast("elem2");
+        theList.addLast("elem3");
+        theList.addLast("elem4");
+
+        theList.print();
+        System.out.println("");
+
+        System.out.println(theList.get(3));
+        System.out.println("");
+
+        theList.print();
+        System.out.println("");
+
+        System.out.println(theList.removeLast());
+        System.out.println("");
+
+        System.out.println(theList.find("elem4"));
+        System.out.println("");
+
+        theList.print();
+        System.out.println("");
+    }
+
+}
+
+
+
+SCIEZKA: B6\_4\LinkedListList.java
+-------------------------------------
+package org.burbelo2.B6._4;
+
+import java.util.LinkedList;
+
+public class LinkedListList {
+
+    private LinkedList<Object> oList;
+
+    public LinkedListList() {        // konstruktor
+        oList = new LinkedList<Object>();
+    }
+
+    public boolean isEmpty() { // spr. czy pusta
+        return oList.isEmpty();
+    }
+
+    public void insertFirst(Object elem) {  // Wstawienie na poczatek listy
+        oList.addFirst(elem);
+    }
+
+    public void insertLast(Object elem) { // Wstawienie na koniec listy
+        oList.addLast(elem);
+    }
+
+    public Object deleteFirst() {   // Usuniecie pierwszego elementu listy
+        return oList.removeFirst();
+    }
+
+    public Object deleteLast() {   // Usuniecie ostatniego elementu listy
+        return oList.removeLast();
+    }
+
+    public Object getFirst() {     // Pobranie pierwszego elementu listy
+        return oList.getFirst();
+    }
+
+    public Object getLast() {    // Pobranie ostatniego elementu listy
+        return oList.getLast();
+    }
+
+    public int size() { // rozmiar listy
+        return oList.size();
+    }
+
+    public void print() {
+        for (int i = 0; i < oList.size(); i++) {
+            System.out.print(oList.get(i) + " ");
+        }
+        System.out.println();
+    }
+
+
+    public static void main(String[] args) {
+        LinkedListList theList = new LinkedListList();
+
+        theList.insertFirst(22);       // wstawiamy na poczatek
+        theList.insertFirst(44);
+        theList.insertFirst(66);
+
+        theList.insertLast(11);        // wstawiamy na koniec
+        theList.insertLast(33);
+        theList.insertLast(55);
+
+        theList.print();         // wypisujemy zawartosc listy
+
+        theList.deleteFirst();         // usuwamy pierwsze dwa elementy
+        theList.deleteFirst();
+
+        theList.print();         // wypisujemy ponownie
+
+        theList.deleteLast(); //usuwamy ostatni element
+
+        theList.print();         // wypisujemy ponownie
+    }
+
+}
+
+
+
+SCIEZKA: B7\_3\ArrayListSet.java
+-----------------------------------
+package org.burbelo2.B7._3;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.StringTokenizer;
+
+
+//Implementacja zbioru liczb calkowitych za pomoca klasy ArrayList
+
+
+public class ArrayListSet {
+    private ArrayList<Integer> integerSet;
+
+    public ArrayListSet() {  // konstruktor
+        integerSet = new ArrayList<Integer>();
+    }
+
+    public int size() {//Zwraca liczbe elementow w zbiorze
+        return integerSet.size();
+    }
+
+    public void insert(int elem) {  // wstawia element do zbioru
+        if (!member(elem))
+            integerSet.add(elem);
+    }
+
+    private int get(int index) {//Pobiera element o podanym numerze z wewnetrznej tablicy dynamicznej
+        return integerSet.get(index).intValue();
+    }
+
+    public boolean member(int elem) {// sprawdza, czy dany element nalezy do zbioru
+        for (int i = 0; i < size(); i++)
+            if (get(i) == elem)
+                return true;
+        return false;
+    }
+
+    public boolean delete(int elem) { // usuwa element ze zbioru
+        int position = -1;
+        for (int i = 0; i < size(); i++) {
+            if (get(i) == elem) {
+                position = i;
+                break;
+            }
+        }
+        if (position > -1) {
+            integerSet.remove(position);
+            return true;
+        }
+        return false;
+    }
+
+
+    public ArrayListSet union(ArrayListSet secondSet) { //Oblicza sume zbioru biezacego ze zbiorem z parametru metody
+        ArrayListSet unionSet = new ArrayListSet();
+
+        for (int i = 0; i < size(); i++) {
+            int locElem = get(i);
+            unionSet.insert(locElem);
+        }
+
+        for (int i = 0; i < secondSet.size(); i++) {
+            int locElem = secondSet.get(i);
+            unionSet.insert(locElem);
+        }
+        return unionSet;
+    }
+
+    public ArrayListSet intersection(ArrayListSet secondSet) {//Oblicza iloczyn zbioru biezacego ze zbiorem z parametru metody
+        ArrayListSet intersectionSet = new ArrayListSet();
+
+        for (int i = 0; i < size(); i++) {
+            int locElem = get(i);
+            if (secondSet.member(locElem))
+                intersectionSet.insert(locElem);
+        }
+        return intersectionSet;
+    }
+
+    public ArrayListSet difference(ArrayListSet secondSet) { //Oblicza roznice zbioru biezacego ze zbiorem z parametru metody
+        ArrayListSet differenceSet = new ArrayListSet();
+
+        for (int i = 0; i < size(); i++) {
+            int locElem = get(i);
+            if (!secondSet.member(locElem))
+                differenceSet.insert(locElem);
+        }
+        return differenceSet;
+    }
+
+    public void print() {
+        for (int i = 0; i < size(); i++) {
+            int locElem = get(i);
+            System.out.print(locElem + " ");
+        }
+        System.out.println();
+    }
+
+    //----------------------------------------------------------------
+
+    //Implementacja zapisu i odczytu zbioru do/z pliku
+
+    public void saveToFile(String fileName) throws IOException {
+        FileOutputStream fos = new FileOutputStream(fileName); //Otwarcie strumienia do pliku tekstowego
+        PrintWriter pw = new PrintWriter(fos);
+
+        pw.println(size()); //Zapis rozmiaru zbioru
+
+        for (int i = 0; i < integerSet.size(); i++) //Zapis elementow
+            pw.println(get(i));
+
+        pw.close(); //Zamkniecie pliku
+    }
+
+    private int getIntFromFile(BufferedReader br) throws IOException //Oczytanie z pliku liczby calkowitej (na poczatku wiersza)
+    {
+        String line = br.readLine();
+        StringTokenizer st = new StringTokenizer(line);
+        String stringVal = st.nextToken();
+        int intVal = 0;
+        try {
+            intVal = Integer.parseInt(stringVal);
+        } catch (NumberFormatException e) {
+            throw new IOException("Format error with integer value! " + e.getMessage());
+        }
+        return intVal;
+    }
+
+    public void loadFromFile(String fileName)
+            throws IOException {
+        File inFile = new File(fileName);
+
+        if (!inFile.exists()) {//Sprawdzenie czy taki plik istnieje
+            throw new IOException("Cannot open file with set: " + fileName);
+        }
+
+        integerSet.clear();
+
+        FileReader fr = new FileReader(inFile); //Otwarcie strumienia do pliku
+        BufferedReader br = new BufferedReader(fr);
+
+        int s = getIntFromFile(br); //Oczytanie liczby elementow zbioru
+
+        for (int i = 0; i < s; i++) {//Odczytanie elementow zbioru
+            int elem = getIntFromFile(br); //Odczytanie pojedynczego elementu, czyli liczby calkowitej
+            integerSet.add(elem); //Dodanie elementu do zbioru
+        }
+        br.close();
+    }
+
+
+    //-----------------------------------------
+
+    public static void main(String[] args) {
+        ArrayListSet theSetA = new ArrayListSet();  // tworzymy nowy zbior A
+        theSetA.insert(60);     // dodajemy elementy do zbioru
+        theSetA.insert(20);
+        theSetA.insert(40);
+
+        theSetA.print();
+
+        boolean test20 = theSetA.member(20);
+        System.out.println("Wynik testu w zbiorze A dla 20: " + test20);
+
+        theSetA.print();
+
+        boolean test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A pierwszego testu dla 30: " + test30);
+
+        theSetA.insert(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A drugiego testu dla 30: " + test30);
+
+        theSetA.delete(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A trzeciego testu dla 30: " + test30);
+
+        theSetA.insert(10); //Dodanie jeszcze dwoch elementow
+        theSetA.insert(90);
+
+        System.out.println("--------------------------------------------");
+
+        System.out.println("Zbior A:");
+        theSetA.print();
+
+        ArrayListSet theSetB = new ArrayListSet();  // tworzymy nowy zbior B
+        theSetB.insert(40);     // dodajemy elementy do zbioru
+        theSetB.insert(70);
+        theSetB.insert(60);
+        theSetB.insert(80);
+
+        System.out.println("Zbior B:");
+        theSetB.print();
+
+
+        ArrayListSet unionSet = theSetA.union(theSetB); //Obliczenie sumy zbiorow
+        System.out.println("Suma A i B:");
+        unionSet.print();
+
+        ArrayListSet intersectionSet = theSetA.intersection(theSetB); //Obliczenie iloczynu zbiorow
+        System.out.println("Iloczyn A i B:");
+        intersectionSet.print();
+
+        ArrayListSet differenceSet = theSetA.difference(theSetB); //Obliczenie roznicy zbiorow
+        System.out.println("Roznica A-B:");
+        differenceSet.print();
+
+        //Demonstracja zapisu i doczytu zbioru
+        System.out.println("--------------------------------------------------");
+
+        try {
+            System.out.println("Zbior przed zapisem:");
+            unionSet.print();
+            unionSet.saveToFile("src/suma.txt");
+            ArrayListSet theSetSUM = new ArrayListSet();
+            theSetSUM.loadFromFile("src/suma.txt");
+            System.out.println("Zbior po odczycie:");
+            theSetSUM.print();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+
+
+SCIEZKA: B8\_3\TreeSetSet.java
+---------------------------------
+package org.burbelo2.B8._3;
+
+//Implementacja zbioru liczb calkowitych za pomoca klasy TreeSet
+
+import java.util.Iterator;
+import java.util.TreeSet;
+
+
+public class TreeSetSet {
+    private TreeSet<Integer> treeSet;
+
+    public TreeSetSet() {   // konstruktor
+        treeSet = new TreeSet<Integer>();
+    }
+
+    public TreeSet<Integer> getTreeSet() {
+        return treeSet;
+    }
+
+    public int size() { //Zwraca liczbe elementow w zbiorze
+        return treeSet.size();
+    }
+
+    public void insert(int elem) {  // wstawia element do zbioru
+        if (!member(elem)) // sprawdza, czy dany element nalezy do zbioru
+            treeSet.add(elem);
+    }
+
+    public boolean member(int elem) { // sprawdza, czy dany element nalezy do zbioru
+        return treeSet.contains(elem);
+    }
+
+    public boolean delete(int elem) { // usuwa element ze zbioru
+        if (member(elem)) {// sprawdza, czy dany element nalezy do zbioru
+            treeSet.remove(elem);
+            return true;
+        } else return false;
+    }
+
+
+    public TreeSetSet union(TreeSetSet secondSet) {//Oblicza sume zbioru biezacego ze zbiorem z parametru metody
+        TreeSetSet unionSet = new TreeSetSet();
+        Iterator<Integer> iterator = treeSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            unionSet.insert(locElem);
+        }
+
+        Iterator<Integer> iteratorS = secondSet.getTreeSet().iterator();
+        while (iteratorS.hasNext()) {
+            int locElem = iteratorS.next().intValue();
+            unionSet.insert(locElem);
+        }
+        return unionSet;
+    }
+
+    public TreeSetSet intersection(TreeSetSet secondSet) {//Oblicza iloczyn zbioru biezacego ze zbiorem z parametru metody
+        TreeSetSet intersectionSet = new TreeSetSet();
+        Iterator<Integer> iterator = treeSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            if (secondSet.member(locElem))
+                intersectionSet.insert(locElem);
+        }
+        return intersectionSet;
+    }
+
+    public TreeSetSet difference(TreeSetSet secondSet) {//Oblicza roznice zbioru biezacego ze zbiorem z parametru metody
+        TreeSetSet differenceSet = new TreeSetSet();
+        Iterator<Integer> iterator = treeSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            if (!secondSet.member(locElem))
+                differenceSet.insert(locElem);
+        }
+        return differenceSet;
+    }
+
+    public void print() {
+        Iterator<Integer> iterator = treeSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            System.out.print(locElem + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        TreeSetSet theSetA = new TreeSetSet();  // tworzymy nowy zbior A
+        theSetA.insert(60);     // dodajemy elementy do zbioru
+        theSetA.insert(20);
+        theSetA.insert(40);
+
+        theSetA.print();
+
+        boolean test20 = theSetA.member(20);
+        System.out.println("Wynik testu w zbiorze A dla 20: " + test20);
+
+        theSetA.print();
+
+        boolean test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A pierwszego testu dla 30: " + test30);
+
+        theSetA.insert(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A drugiego testu dla 30: " + test30);
+
+        theSetA.delete(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A trzeciego testu dla 30: " + test30);
+
+        theSetA.insert(10); //Dodanie jeszcze dwoch elementow
+        theSetA.insert(90);
+
+        System.out.println("--------------------------------------------");
+
+        System.out.println("Zbior A:");
+        theSetA.print();
+
+        TreeSetSet theSetB = new TreeSetSet();  // tworzymy nowy zbior B
+        theSetB.insert(40);     // dodajemy elementy do zbioru
+        theSetB.insert(70);
+        theSetB.insert(60);
+        theSetB.insert(80);
+
+        System.out.println("Zbior B:");
+        theSetB.print();
+
+
+        TreeSetSet unionSet = theSetA.union(theSetB); //Obliczenie sumy zbiorow
+        System.out.println("Suma A i B:");
+        unionSet.print();
+
+        TreeSetSet intersectionSet = theSetA.intersection(theSetB); //Obliczenie iloczynu zbiorow
+        System.out.println("Iloczyn A i B:");
+        intersectionSet.print();
+
+        TreeSetSet differenceSet = theSetA.difference(theSetB); //Obliczenie roznicy zbiorow
+        System.out.println("Roznica A-B:");
+        differenceSet.print();
+
+        TreeSetSet differenceSet2 = theSetB.difference(theSetA); //Obliczenie roznicy zbiorow
+        System.out.println("Roznica B-A:");
+        differenceSet2.print();
+
+    }
+}
+
+
+
+SCIEZKA: B9\_3\HashSetSet.java
+---------------------------------
+package org.burbelo2.B9._3;
+
+//Implementacja zbioru liczb calkowitych za pomoca klasy HashSet
+
+import java.util.HashSet;
+import java.util.Iterator;
+
+
+public class HashSetSet {
+    private HashSet<Integer> hashSet;
+
+    public HashSetSet() {  // konstruktor
+        hashSet = new HashSet<Integer>();
+    }
+
+    public HashSet<Integer> getHashSet() {
+        return hashSet;
+    }
+
+    public int size() {//Zwraca liczbe elementow w zbiorze
+        return hashSet.size();
+    }
+
+    public void insert(int elem) {  // wstawia element do zbioru
+        if (!member(elem)) {
+            hashSet.add(elem);
+        }
+    }
+
+    public boolean member(int elem) {// sprawdza, czy dany element nalezy do zbioru
+        return hashSet.contains(elem);
+    }
+
+    public boolean delete(int elem) { // usuwa element ze zbioru
+        if (member(elem)) {
+            hashSet.remove(elem);
+            return true;
+        } else return false;
+    }
+
+
+    public HashSetSet union(HashSetSet secondSet) { //Oblicza sume zbioru biezacego ze zbiorem z parametru metody
+        HashSetSet unionSet = new HashSetSet();
+        Iterator<Integer> iterator = hashSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            unionSet.insert(locElem);
+        }
+
+        Iterator<Integer> iteratorS = secondSet.getHashSet().iterator();
+        while (iteratorS.hasNext()) {
+            int locElem = iteratorS.next().intValue();
+            unionSet.insert(locElem);
+        }
+        return unionSet;
+    }
+
+    public HashSetSet intersection(HashSetSet secondSet) {//Oblicza iloczyn zbioru biezacego ze zbiorem z parametru metody
+        HashSetSet intersectionSet = new HashSetSet();
+
+        Iterator<Integer> iterator = hashSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            if (secondSet.member(locElem)) {
+                intersectionSet.insert(locElem);
+            }
+        }
+
+        return intersectionSet;
+    }
+
+    public HashSetSet difference(HashSetSet secondSet) {//Oblicza roznice zbioru biezacego ze zbiorem z parametru metody
+        HashSetSet differenceSet = new HashSetSet();
+
+        Iterator<Integer> iterator = hashSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            if (!secondSet.member(locElem)) {
+                differenceSet.insert(locElem);
+            }
+        }
+        return differenceSet;
+    }
+
+    public void print() {
+        Iterator<Integer> iterator = hashSet.iterator();
+        while (iterator.hasNext()) {
+            int locElem = iterator.next().intValue();
+            System.out.print(locElem + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        HashSetSet theSetA = new HashSetSet();  // tworzymy nowy zbior A
+        theSetA.insert(60);     // dodajemy elementy do zbioru
+        theSetA.insert(20);
+        theSetA.insert(40);
+
+        theSetA.print();
+
+        boolean test20 = theSetA.member(20);
+        System.out.println("Wynik testu w zbiorze A dla 20: " + test20);
+
+        theSetA.print();
+
+        boolean test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A pierwszego testu dla 30: " + test30);
+
+        theSetA.insert(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A drugiego testu dla 30: " + test30);
+
+        theSetA.delete(30);
+
+        theSetA.print();
+
+        test30 = theSetA.member(30);
+        System.out.println("Wynik w zbiorze A trzeciego testu dla 30: " + test30);
+
+        theSetA.insert(10); //Dodanie jeszcze dwoch elementow
+        theSetA.insert(90);
+
+        System.out.println("--------------------------------------------");
+
+        System.out.println("Zbior A:");
+        theSetA.print();
+
+        HashSetSet theSetB = new HashSetSet();  // tworzymy nowy zbior B
+        theSetB.insert(40);     // dodajemy elementy do zbioru
+        theSetB.insert(70);
+        theSetB.insert(60);
+        theSetB.insert(80);
+
+        System.out.println("Zbior B:");
+        theSetB.print();
+
+
+        HashSetSet unionSet = theSetA.union(theSetB); //Obliczenie sumy zbiorow
+        System.out.println("Suma A i B:");
+        unionSet.print();
+
+        HashSetSet intersectionSet = theSetA.intersection(theSetB); //Obliczenie iloczynu zbiorow
+        System.out.println("Iloczyn A i B:");
+        intersectionSet.print();
+
+        HashSetSet differenceSet = theSetA.difference(theSetB); //Obliczenie roznicy zbiorow
+        System.out.println("Roznica A-B:");
+        differenceSet.print();
+    }
+}
+
+
+
+SCIEZKA: C\BubbleSortPerson.java
+-----------------------------------
+/*
+ * Sortowanie babelkowe intow i zlozonych obiektow klasy Person
+ */
+package org.burbelo2.C;
+
+import java.util.ArrayList;
+
+
+public class BubbleSortPerson {
+    private static int[] table = {7, 6, 2, 4, 5, -1, 0, -9, -123, -92};
+    public static void main(String[] args) {
+        
+//        bubbleSort();        
+//        for (int elem : table) {
+//            System.out.print(elem+", ");
+//        }
+        
+////         sortowanie przy wykorzystaniu metody sort z Arrays
+//        System.out.println("");
+//        Arrays.sort(table);
+//        for (int elem : table) {
+//            System.out.print(elem+", ");
+//        }
+        
+        ArrayList<Person> a = new ArrayList<>();
+        a.add(new Person("Ola", 10));
+        a.add(new Person("Iza", 10));
+        a.add(new Person("Ola", 11));
+        a.add(new Person("Wiola", 13));
+        a.add(new Person("Ola", 11));
+        a.add(new Person("Wiola", 13));
+        a.add(new Person("Ola", 8));
+        a.add(new Person("Zuzia", 8));
+        a.add(new Person("Ada", 10));
+        a.add(new Person("Iza", 10));
+        a.add(new Person("Ola", 11));
+        a.add(new Person("Wiola", 13));
+        a.add(new Person("Ola", 8));
+        a.add(new Person("Ada", 4));
+        
+        bubbleSort2(a);
+        for (Person person : a) {
+            System.out.println(person.imie+" "+person.wiek);
+        }
+    }
+    public static void bubbleSort() {
+        for (int i = table.length - 1; i > 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (table[j] > table[j + 1]) {
+                    int temp = table[j];
+                    table[j] = table[j+1];
+                    table[j+1] = temp;
+                }
+            }
+        }
+    }
+    
+    public static void bubbleSort2(ArrayList<Person> p) {
+        for (int i = p.size() - 1; i > 0; i--) {
+            for (int j = 0; j < i; j++) {
+                if (p.get(j).compareTo(p.get(j + 1)) > 0) {
+                    Person temp = p.get(j);
+                    p.set(j, p.get(j + 1));
+                    p.set(j+1, temp);
+                }
+            }
+        }
+    }
+}
+
+
+class Person implements Comparable<Person>
+{
+    String imie;
+    int wiek;
+
+    public Person(String imie, int wiek) {
+        this.imie = imie;
+        this.wiek = wiek;
+    }
+
+    @Override
+    public int compareTo(Person p) {
+        if((this.wiek>p.wiek) || (this.wiek==p.wiek && this.imie.compareTo(p.imie)>0))
+            return 1;
+        if(this.wiek==p.wiek && this.imie.compareTo(p.imie)==0)
+            return 0;
+        else
+            return -1;
+    }
+    
+}
+
+
+SCIEZKA: C\IntArraySortMethods.java
+--------------------------------------
+package org.burbelo2.C;
+
+import java.util.Random;
+
+public class IntArraySortMethods
+{
+    private static int[] table;
+    private static int N = 10;
+
+    public static void main(String[] args)
+    {
+        table = new int[N];
+        
+        // Wypelnienie tablicy losowymi wartosciami
+        Random rand = new Random();
+        for (int i=0; i<table.length; i++) {
+            table[i]=rand.nextInt(100);
+        }
+
+        System.out.println("Przed sortowaniem:");
+        print();
+        
+        bubbleSort();  // sortowanie babelkowe
+//        selectionSort();  // sortowanie przez wybor (najmniejszego elementu)
+//        insertionSort();  // sortowanie przez wstawianie (w odpowiednie miejsce kolejnych elementow)
+//        quickSort(0,table.length-1);  // sortowanie metoda szybka
+//        mergeSort(0,table.length-1);  // sortowanie przez scalanie (mniejszych posortowanych juz czesci)
+
+        System.out.println("Po sortowaniu:");
+        print();
+    }
+     //-----------------------------------------------------------------
+    
+    public static void bubbleSort() //Sortowanie bąbelkowe
+    {        
+        for (int i = table.length - 1; i > 0; i--)   // petla zewnetrzna (malejaca)
+        {               
+            for (int j = 0; j < i; j++)        // petla wewnetrzna (rosnaca)
+            {
+                if (table[j] > table[j + 1])       // zla kolejnosc?
+                {
+                    swap(j, j + 1);     // no to zamiana
+                }
+            }
+        }
+    }
+
+    //-----------------------------------------------------------------
+
+    public static void selectionSort() //Sortowanie przez wybor
+    {        
+        for (int i = 0; i < table.length - 1; i++)
+        {
+            System.out.print("i="+i+" Przed: ");
+            for (int j=0; j<table.length; j++)
+                System.out.print(table[j]+" ");
+            
+            int minPos = i;
+            for (int j = i + 1; j < table.length; j++) //Wyszukanie elementu najmniejszego od pozycji i+1 do nElemes-1
+            {
+                if (table[j] < table[minPos])
+                {
+                    minPos = j; // ...mamy nowe minimum
+                }
+            }
+            swap(i, minPos); //Zamiana najmniejszego elementu z elementem na pozycji i
+            
+            System.out.print(" Po: ");
+            for (int j=0; j<table.length; j++)    
+                System.out.print(table[j]+" ");
+            System.out.println();            
+        } 
+   }
+
+    //-----------------------------------------------------------------
+    
+    public static void insertionSort() //Sortowanie przez wstawianie
+    {        
+        for (int i = 1; i < table.length; i++)  // i to pozycja pierwego nieposortowanego elementu
+        {
+            int e = table[i]; // kopiujemy wyróżniony element
+            
+            System.out.print("i="+i+" temp="+e+" Przed: ");
+            for (int j=0; j<table.length; j++)
+            {
+                System.out.print(table[j]+" ");
+            }
+            
+            int j = i;           // zaczynamy przesuwanie od i
+            while (j > 0 && table[j - 1] >= e) // dopóki elementy są większe niż temp
+            {
+                table[j] = table[j - 1];    // przesuwamy elementy w prawo w celu zrobienia miejsca na temp
+                j--;                       // przesuwamy się w lewo
+            }
+            table[j] = e;   // wstawiamy wyróżniony element w nowym miejscu
+            
+            System.out.print(" Po: ");
+            for (j=0; j<table.length; j++)                
+            {
+                System.out.print(table[j]+" ");
+            }
+            System.out.println();            
+        }
+    }
+
+    //-----------------------------------------------------------------
+
+
+    public static void quickSort(int left,int right) //Sortowanie metoda szybka
+    {
+        if (left<right)
+        {
+            int pivot = table[left]; //Ustalenie klucza osiowego - PIVOT
+            int s=left;
+            for (int i=left+1; i<=right; i++)//Zbieranie elementow mniejszych od klucza osiowego po lewej stronie tablicy
+            {
+                if (table[i]<pivot)
+                {
+                    s=s+1;
+                    swap(s,i);
+                }
+            }
+
+            swap(left,s); //Zamiana klucza osiowego z elementem najbardziej wysunietym na prawo, mniejszym od klucza osiowego
+
+            quickSort(left,s-1); //Posortowanie elementow mniejszych od klucza osiowego
+            quickSort(s+1,right); //Posortowanie elementow wiekszych od klucza osiowego
+        }
+    }
+    
+    //-------------------------------
+    
+    public static void merge(int left,int mid,int right) //łącz fragment od l do mid z fragmentem od mid+1 do r
+    {
+        int [] tab = new int[right-left+1]; //Tworz tablice pomocnicza
+
+        int k = 0; //Indeks w scalanej tablicy
+        int i = left; //Indeks w pierwszym fragmencie do scalenia
+        int j = mid+1; //Indeks w drugim fragmencie do scalenia
+
+        while ((i<mid+1) || (j<right+1)) //...az do konca obydwu scalanych fragmentow
+        {
+            if (i==mid+1) //Jesli pierwszy fragment juz jest scalony...
+            {     
+                tab[k] = table[j]; k++; j++; //...kopiuj kolejna liczbe z drugiego fragmentu
+            }
+            else if (j == right + 1) //Jesli drugi fragment juz jest scalony...
+            {             
+                tab[k] = table[i]; k++; i++; //...kopiuj kolejna liczbe z pierwszego fragmentu
+            }
+            else //Scalanie elementow z obydwu fragmentow
+            {
+                if (table[i] <= table[j]) //Element z pierwszego fragmentu jest mniejszy i ma byc scalony jako pierwszy
+                {             
+                    tab[k] = table[i]; i++; //... i jest scalany jako pierwszy
+                }
+                else // table[j]<table[i], czyli element z drugiego fragmentu jest mniejszy
+                {                 
+                    tab[k] = table[j];  j++; //... i jest scalany jako pierwszy
+                }
+                k++; //Przechodzimy do nastepnej pozycji scalanej tablicy
+            }
+        }
+
+        //Przepisanie zawartosci tablicy pomocniczej do tablicy table
+        int l = left;        
+        for (i=0; i<tab.length; i++) 
+        {
+            table[l] = tab[i]; l++;
+        }        
+    }
+    
+    public static void mergeSort(int left, int right) //Sortowanie przez scalanie
+    {
+        if (left < right)
+        {
+            int mid = (left + right) / 2;  //Wyliczenie srodka
+            mergeSort(left, mid); //Sortowanie lewej czesci
+            mergeSort(mid + 1, right); //Sortowanie prawej czesci
+            merge(left, mid, right); //Sacalnie posortowanych czesci
+        }
+    }
+//--------------------------------------------------------------
+    public static void swap(int one, int two) //Zamiana elementow tablicy
+    {
+        int temp = table[one];
+        table[one] = table[two];
+        table[two] = temp;
+    }
+//--------------------------------------------------------------
+
+    public static void print()
+    {
+        for (int i = 0; i < table.length; i++)
+        {
+            System.out.print(table[i] + " ");
+        }
+        System.out.println();
+    }
+
+    
+}
+
+
+================ PODSUMOWANIE ================
+Przetworzonych plik�w: 32
+Pomini�tych plik�w: 2
+B��d�w odczytu: 0
+Data zako�czenia: 01/15/2026 14:35:23
+
+UWAGA: Pomini�to pliki:
+- package-lock.json (zbyt du�y/z�o�ony)
+- Pliki wi�ksze ni� 1 MB
+- Pliki binarne (*.exe, *.dll, *.jar)
+- Archiwa (*.zip, *.rar, *.7z)
+- Logi (*.log)
